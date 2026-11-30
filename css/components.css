@@ -8,7 +8,7 @@
    Sections: icons · buttons · segmented · cards · layout (grid, list rows,
    empty state) · forms (inputs, select, choice controls, date picker) · tabs ·
    tables · charts · chips & badges · notices · modal & steps · toasts ·
-   popover & tooltip · skeleton & progress · shell (nav, topbar, page) ·
+   popover & tooltip · faceted search · skeleton & progress · shell (nav, topbar, page) ·
    calendar · avatar · printable reports (sheet, report table, print preview).
    ============================================================================= */
 
@@ -283,6 +283,11 @@ iconify-icon { display: inline-block; vertical-align: -0.125em; }
 .saga-select--inline > select, .saga-select--inline > .saga-select__trigger { display: inline-flex; width: auto; }
 .saga-select--sm > select, .saga-select--sm > .saga-select__trigger { min-height: calc(var(--input-height) * 0.8); font-size: var(--text-sm); }
 .saga-select--sm::after { right: var(--space-sm); }
+/* --bare: a trigger flattened into what holds it (a faceted-search chip, DS-158): no field box, no chevron; the
+   holder sets padding and shape. Disabled greys the words only; the attention ring belongs to a field, not here. */
+.saga-select--bare::after { display: none; }
+.saga-select--bare > .saga-select__trigger { min-height: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; box-shadow: none; }
+.saga-select--bare > .saga-select__trigger:disabled { background: transparent; color: var(--color-text-disabled); }
 
 /* Choice controls — drawn with appearance:none so they take tokens. Sized by
    --space-md (16px) so they scale with the text-size preference. */
@@ -745,6 +750,73 @@ dialog.saga-modal::backdrop { background: var(--modal-scrim); }
 .saga-tooltip--rich { text-align: left; max-width: 20rem; }
 .saga-tooltip__title { display: block; font-weight: var(--weight-semibold); margin-bottom: var(--space-2xs); }
 .saga-tooltip--static { position: static; display: inline-block; }
+
+/* ── Faceted search (DS-158) ─────────────────────────────────────────────────
+   The search bar that grows chips (guide/forms-inputs.md "Faceted search"): ui-svelte's FacetedSearch, from saga-dash
+   core-ui's FacetedSearch with the look of program-hub's Current Sessions SearchBar. One row that wraps: the
+   magnifier, a .saga-chip per facet in use (holding a .saga-select--bare, or a text-facet button), the text box, and
+   "+ Filter" (.saga-btn--dashed.saga-btn--sm). The box draws no ring of its own: while it has keyboard focus its ring
+   is drawn on the bar, 1px inside the border (as .saga-tab insets its ring), so a chip or button with focus still
+   shows only its own ring. The suggestions are a .saga-select__menu; the "+ Filter" menu and a text facet's popover
+   are .saga-popover panels. The component portals all three to <body> and places them; they sit one layer above
+   --z-dropdown, so they paint over a modal and strictly over a chip's own Select menu (saga-dash issue 933). */
+.saga-faceted-search {
+	position: relative; display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: var(--space-xs); min-width: 0;
+	min-height: var(--input-height); padding: var(--space-2xs) var(--space-sm);
+	border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg);
+}
+.saga-faceted-search:has(.saga-faceted-search__input:focus-visible) {
+	outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: -1px;
+}
+.saga-faceted-search__icon { display: inline-flex; color: var(--color-text-muted); font-size: var(--text-lg); }
+.saga-faceted-search__icon > .saga-icon { font-size: 1em; vertical-align: 0; }
+/* A chip at the body's leading. --removable is a filter the viewer added (primary on its tint, a blue-tinted
+   hairline); --special is one holding a reserved value ("Me", "No content"); --pinned is one the page pins (the
+   neutral chip with navy words and no ✕). */
+.saga-chip.saga-faceted-search__chip { position: relative; gap: var(--space-2xs); padding: 0 var(--space-2xs) 0 0; line-height: var(--leading-normal); }
+.saga-chip.saga-faceted-search__chip--removable {
+	border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-bg)); background: var(--color-primary-light); color: var(--color-primary);
+}
+.saga-chip.saga-faceted-search__chip--special { border-color: var(--color-positive-border); background: var(--color-positive-bg); color: var(--color-positive-fg); }
+.saga-chip.saga-faceted-search__chip--pinned { padding: 0; border-color: var(--color-border-strong); color: var(--chip-pinned-text); }
+/* The chip's control: a .saga-select--bare trigger or a text facet's button, as a pill; a long value ends in an
+   ellipsis instead of running under the ✕. */
+.saga-faceted-search__chip .saga-select__trigger, .saga-faceted-search__chip-text {
+	max-width: 20rem; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-full); cursor: pointer;
+}
+.saga-faceted-search__chip-text {
+	border: 0; background: transparent; color: inherit; font: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.saga-faceted-search__chip-remove {
+	display: inline-flex; align-items: center; justify-content: center; width: var(--space-md); height: var(--space-md); padding: 0;
+	border: 0; border-radius: var(--radius-full); background: transparent; color: inherit; line-height: 1; cursor: pointer;
+}
+.saga-faceted-search__chip-remove:hover { background: var(--color-bg-tertiary); }
+.saga-faceted-search__chip-remove > .saga-icon { font-size: var(--text-xs); vertical-align: 0; }
+/* The text box grows into the rest of the row. It keeps type=search's native clear (the ✕ in the box, and Escape in
+   Chromium), which the component listens to as typing; only the platform's field look is reset. */
+.saga-faceted-search__input-wrap { flex: 1; min-width: 10rem; }
+.saga-faceted-search__input {
+	width: 100%; padding: var(--space-2xs); border: 0; outline: none; background: transparent;
+	-webkit-appearance: none; appearance: none;
+	font: inherit; font-size: var(--text-sm); text-overflow: ellipsis;
+}
+.saga-faceted-search__input::-webkit-search-decoration { -webkit-appearance: none; }
+.saga-faceted-search__input::placeholder { color: var(--color-text-muted); font-style: italic; }
+/* "+ Filter" at the row's end: the small dashed button as a pill (guide/buttons.md, the dotted-outline tertiary). */
+.saga-faceted-search__end { margin-left: auto; }
+.saga-btn.saga-faceted-search__add-filter { border-radius: var(--radius-full); }
+/* The portaled panels, one layer above a chip's Select menu. The suggestions menu is portaled, so its min-width
+   cannot be its anchor's 100%. */
+.saga-faceted-search__suggestions, .saga-faceted-search__filter-menu, .saga-faceted-search__text-popover {
+	z-index: calc(var(--z-dropdown) + 1); font-size: var(--text-sm);
+}
+.saga-select__menu.saga-faceted-search__suggestions { min-width: 18rem; }
+.saga-popover.saga-faceted-search__text-popover { display: grid; gap: var(--space-sm); padding: var(--space-sm); }
+/* A suggestion: its facet as a square chip tag, the value, and an optional muted hint at the end. */
+.saga-chip.saga-faceted-search__tag { background: var(--color-primary-light); color: var(--color-primary); letter-spacing: 0.04em; text-transform: uppercase; }
+.saga-chip.saga-faceted-search__tag--special { background: var(--color-positive-bg); color: var(--color-positive-fg); }
+.saga-faceted-search__suggestion-hint { margin-left: auto; color: var(--color-text-muted); font-size: var(--text-xs); }
 
 /* ── Skeleton & progress ───────────────────────────────────────────────────── */
 .saga-skeleton {

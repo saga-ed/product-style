@@ -234,6 +234,7 @@ export const tokens = {
 	"chip-advisory": "#1ececa",
 	"chip-neutral-bg": "#f3f4f6",
 	"chip-neutral-text": "#444444",
+	"chip-pinned-text": "#0b2a4a",
 	"paper-bg": "#ffffff",
 	"paper-ink": "#111827",
 	"paper-ink-soft": "#374151",
