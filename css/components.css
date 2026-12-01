@@ -574,6 +574,25 @@ iconify-icon { display: inline-block; vertical-align: -0.125em; }
 	border-radius: var(--radius-xs); background: var(--chip-neutral-bg); color: var(--chip-neutral-text);
 }
 
+/* A cohort label (ui-svelte's <CohortLabel>, from saga-dash core-ui; DS-158): the period name, then
+   " — Group" when its period is split into cohorts. The period inherits the host's colour and weight;
+   only the group is de-emphasised. No layout of its own: it flows inline like the bare string it replaces. */
+.saga-cohort-label { display: inline; }
+.saga-cohort-label__group {
+	/* Secondary text, not --color-text-muted (placeholder-faint, fails contrast for label text).
+	   Secondary clears AA on plain surfaces only; a host on a tinted background restates the colour
+	   as --color-text on .saga-cohort-label__group (saga-dash's session card does). */
+	color: var(--color-text-secondary);
+	/* Italic is a second, colour-independent signal: on a tinted host that reverts the colour to full
+	   --color-text, the slant keeps the group reading as secondary. */
+	font-style: italic;
+	/* Italic slants the last glyph so its ink overhangs the advance width, and a host that clips to the
+	   text box (overflow: hidden for an ellipsis) shaves it. Room inside the span lets the box grow to
+	   contain the ink. Measured worst case, faux italic: ~0.22em on "f"/"ff", 0.14-0.19em on caps and
+	   digits; group names are arbitrary text, so 0.25em. Absent with no group, so a bare period is untouched. */
+	padding-inline-end: 0.25em;
+}
+
 /* ── Notices ───────────────────────────────────────────────────────────────── */
 .saga-notice {
 	--_accent: var(--color-notice); --_bg: var(--color-notice-bg); --_border: var(--color-notice-border);
