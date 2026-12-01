@@ -1239,3 +1239,45 @@ Numbering: this merged first (merge-order rule, nneri), so it takes DS-157 /
 Alternatives: keep the styles scoped inside the component (rejected: a library
 component ships no CSS, and the label is shared by two apps); a hex fallback on
 the colour (rejected: tokens.css always supplies it).
+
+### DS-158 — Faceted search is `.saga-faceted-search`, on the chip, Select menu, popover and dashed-button classes
+Status: proposed (product-ui-components#50, part of saga-ed/program-hub#1115) · See it: /guide/forms-inputs#faceted-search
+
+saga-dash core-ui's `FacetedSearch` moves to `@saga-ed/ui-svelte`, which ships
+no CSS, so its rules move here. The look is program-hub's Current Sessions
+`SearchBar` (nneri, 2026-11-23: dash's bar rebuilt on tokens), not core-ui's
+hex fallbacks, built from the classes the system already has:
+a `--color-border-strong` box at `--input-height`; chips on `.saga-chip`
+(`--removable`: primary on `--color-primary-light` with a 30% primary hairline,
+the one `color-mix()`); each chip's checklist a `.saga-select--bare` (a new
+Select modifier: the trigger flattened into its holder, no chevron);
+"+ Filter" a `.saga-btn--dashed.saga-btn--sm` as a pill; the suggestions a
+`.saga-select__menu` whose keyboard row is `data-active` with DS-136's accent
+bar; the "+ Filter" menu and a text facet's popover `.saga-popover`; each
+suggestion's facet a `.saga-chip--square` tag.
+The inner input draws no ring; while it has keyboard focus
+(`:has(… :focus-visible)`, not `:focus-within`, so a focused chip or button
+never shows two rings) the bar draws the same ring 1px inside its border, as
+`.saga-tab` insets its own.
+A chip the page pins (dash's locked School, program-hub's single-select "Show")
+is the neutral chip with navy words and no ✕, per this guide; navy has no text
+role in Tier 2, so one chip token carries it: `--chip-pinned-text`.
+A reserved value's chip (`--special`, "Me", "No content") keeps core-ui's
+green on the `--color-positive-*` tokens.
+The panels are portaled to `<body>` by the component (an `overflow: hidden`
+or transformed ancestor would clip them, dash#514), so they compete with modals
+in the root stacking context. They sit at `calc(var(--z-dropdown) + 1)`: above
+`--z-modal`, and strictly above a chip's own Select menu, so their paint order
+never depends on Select closing first (dash#933, kept as a gallery test).
+Core-ui used 1600, which also covered toasts and tooltips; nothing needs that.
+The comp's pixel sizes move to the nearest tokens or to the composed classes:
+chip padding 3px → `--space-2xs`, the ✕ 18px → `--space-md` with its glyph
+0.8rem → `--text-xs`, the magnifier 1.1rem → `--text-lg`; "+ Filter", the
+suggestion rows and the facet tag take `.saga-btn--sm`'s, `.saga-select__option`'s
+and `.saga-chip`'s sizes. The box keeps `type="search"`'s native clear; only
+the platform's field look is reset.
+Alternatives: core-ui's look (hex fallbacks, `--color-brand-teal`, a 6px
+gap); a bespoke suggestions panel on `.saga-popover` with an outline ring on
+the keyboard row (DS-136 rules the accent bar); `--color-surface-inverse` for
+the pinned text (a surface, not a text colour); keep z-index 1600 (above
+toasts for no reason).

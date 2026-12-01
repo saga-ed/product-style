@@ -296,6 +296,8 @@
 	--chip-advisory: var(--saga-teal);
 	--chip-neutral-bg: var(--gray-100);
 	--chip-neutral-text: var(--color-text-dark);
+	/* A chip the page pins in a faceted search bar: navy on the neutral chip, no ✕ (DS-158) */
+	--chip-pinned-text: var(--saga-navy);
 
 	/* ── Print: paper, not the screen (DS-148) ─────────────────────────── */
 	/* The paper palette reads Tier 1 only, so a theme or high-contrast remap of

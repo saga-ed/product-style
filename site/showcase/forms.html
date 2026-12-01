@@ -446,6 +446,48 @@
 	&lt;span class=&quot;saga-search__icon&quot;&gt;&lt;iconify-icon icon=&quot;material-symbols:search-rounded&quot;&gt;&lt;/iconify-icon&gt;&lt;/span&gt;
 &lt;/div&gt;</code></pre>
 </section>
+<section class="demo-section">
+	<h2>Faceted search</h2>
+	<p>DS-158: <code>FacetedSearch</code> in <code>@saga-ed/ui-svelte</code>. A pinned chip (navy on grey, no ✕), a chip in use, a reserved value's chip, the text box and "+ Filter"; below, the suggestions panel as the component portals it.</p>
+	<div class="demo-row demo-row--stack">
+		<div class="saga-faceted-search">
+			<span class="saga-faceted-search__icon" aria-hidden="true"><iconify-icon icon="material-symbols:search-rounded"></iconify-icon></span>
+			<span class="saga-chip saga-faceted-search__chip saga-faceted-search__chip--pinned">
+				<span class="saga-select saga-select--inline saga-select--bare"><button class="saga-select__trigger" type="button"><span>Show: Current</span></button></span>
+			</span>
+			<span class="saga-chip saga-faceted-search__chip saga-faceted-search__chip--removable">
+				<span class="saga-select saga-select--inline saga-select--bare"><button class="saga-select__trigger" type="button"><span>Tutor: Ana R, Ben T</span></button></span>
+				<button class="saga-faceted-search__chip-remove" type="button" aria-label="Remove Tutor filter"><iconify-icon class="saga-icon" icon="material-symbols:close-rounded"></iconify-icon></button>
+			</span>
+			<span class="saga-chip saga-faceted-search__chip saga-faceted-search__chip--special">
+				<button class="saga-faceted-search__chip-text" type="button">Content: No content</button>
+				<button class="saga-faceted-search__chip-remove" type="button" aria-label="Remove Content filter"><iconify-icon class="saga-icon" icon="material-symbols:close-rounded"></iconify-icon></button>
+			</span>
+			<div class="saga-faceted-search__input-wrap">
+				<input class="saga-faceted-search__input" type="search" role="combobox" aria-expanded="true" aria-controls="fs-demo-listbox" aria-autocomplete="list" aria-activedescendant="fs-demo-opt-0" autocomplete="off" aria-label="Search sessions" placeholder="Search sessions, or filter by tutor, student, period…" value="al">
+			</div>
+			<div class="saga-faceted-search__end">
+				<button class="saga-btn saga-btn--dashed saga-btn--sm saga-faceted-search__add-filter" type="button" aria-haspopup="menu">+ Filter</button>
+			</div>
+		</div>
+		<ul class="saga-select__menu saga-faceted-search__suggestions" id="fs-demo-listbox" role="listbox" aria-label="Suggestions" style="position: static; display: inline-block;">
+			<li role="none"><button class="saga-select__option" id="fs-demo-opt-0" type="button" role="option" aria-selected="true" data-active tabindex="-1"><span class="saga-chip saga-chip--square saga-faceted-search__tag">Tutor</span><span>Alicia G</span><span class="saga-faceted-search__suggestion-hint">3 sessions</span></button></li>
+			<li role="none"><button class="saga-select__option" type="button" role="option" aria-selected="false" tabindex="-1"><span class="saga-chip saga-chip--square saga-faceted-search__tag">Student</span><span>Alan P</span></button></li>
+			<li role="none"><button class="saga-select__option" type="button" role="option" aria-selected="false" tabindex="-1"><span class="saga-chip saga-chip--square saga-faceted-search__tag saga-faceted-search__tag--special">Content</span><span>No content</span></button></li>
+		</ul>
+	</div>
+<pre class="demo-snippet"><code>&lt;div class=&quot;saga-faceted-search&quot;&gt;
+	&lt;span class=&quot;saga-faceted-search__icon&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/span&gt;
+	&lt;span class=&quot;saga-chip saga-faceted-search__chip saga-faceted-search__chip--pinned&quot;&gt;&lt;span class=&quot;saga-select saga-select--inline saga-select--bare&quot;&gt;&lt;button class=&quot;saga-select__trigger&quot;&gt;Show: Current&lt;/button&gt;&lt;/span&gt;&lt;/span&gt;
+	&lt;span class=&quot;saga-chip saga-faceted-search__chip saga-faceted-search__chip--removable&quot;&gt;… &lt;button class=&quot;saga-faceted-search__chip-remove&quot; aria-label=&quot;Remove Tutor filter&quot;&gt;…&lt;/button&gt;&lt;/span&gt;
+	&lt;div class=&quot;saga-faceted-search__input-wrap&quot;&gt;&lt;input class=&quot;saga-faceted-search__input&quot; type=&quot;search&quot; role=&quot;combobox&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;fs-listbox&quot; aria-autocomplete=&quot;list&quot; aria-activedescendant=&quot;fs-opt-0&quot; …&gt;&lt;/div&gt;
+	&lt;div class=&quot;saga-faceted-search__end&quot;&gt;&lt;button class=&quot;saga-btn saga-btn--dashed saga-btn--sm saga-faceted-search__add-filter&quot;&gt;+ Filter&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;!-- portaled to &lt;body&gt; by the component --&gt;
+&lt;ul class=&quot;saga-select__menu saga-faceted-search__suggestions&quot; id=&quot;fs-listbox&quot; role=&quot;listbox&quot;&gt;
+	&lt;li role=&quot;none&quot;&gt;&lt;button class=&quot;saga-select__option&quot; id=&quot;fs-opt-0&quot; role=&quot;option&quot; aria-selected=&quot;true&quot; data-active&gt;&lt;span class=&quot;saga-chip saga-chip--square saga-faceted-search__tag&quot;&gt;Tutor&lt;/span&gt;…&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+</section>
 </main>
 </body>
 </html>

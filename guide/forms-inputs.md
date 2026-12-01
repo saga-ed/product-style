@@ -142,7 +142,10 @@ the list needs search, groups, multi-select or rich rows:
 - Group headers inside the list are navy, `--text-xs` bold, uppercase, with a
   hairline beneath; de-emphasized options are italic.
 - `.saga-select--inline` makes the control shrink to its content (a filter in
-  a toolbar); `.saga-select--sm` takes the `--sm` input metrics.
+  a toolbar); `.saga-select--sm` takes the `--sm` input metrics;
+  `.saga-select--bare` flattens the trigger into whatever holds it (no box, no
+  chevron; the holder sets padding and shape), as a faceted-search chip does
+  (DS-158).
 
 Keyboard: arrow keys move, Enter picks, Esc closes, typing filters. Multi-select
 rows carry a checkbox; single-select rows carry no indicator, the highlight is
@@ -381,6 +384,43 @@ sessions search in `calendar_view.png`):
   pins (a locked School filter) are navy on grey and have no ✕.
 - Typing offers suggestions in a popover; each suggestion shows its facet as
   a tiny uppercase tag.
+
+In Svelte it is `FacetedSearch` from `@saga-ed/ui-svelte`; the classes are
+`.saga-faceted-search` and its parts (DS-158):
+
+| Part | Classes |
+|---|---|
+| The bar | `.saga-faceted-search`; while the box has keyboard focus the bar draws the box's ring, 1px inside its border (the box draws none) |
+| Magnifier | `.saga-faceted-search__icon` |
+| A chip | `.saga-chip.saga-faceted-search__chip` plus `--removable` for a filter the viewer added (blue), `--special` for a reserved value (green) or `--pinned` for one the page pins (neutral, `--chip-pinned-text`, no ✕) |
+| The chip's control | a `.saga-select.saga-select--inline.saga-select--bare` (the trigger flattened into the pill, no chevron), or a `.saga-faceted-search__chip-text` button for a text facet |
+| The chip's ✕ | `.saga-faceted-search__chip-remove` |
+| Text box | `.saga-faceted-search__input-wrap` > `.saga-faceted-search__input`, a `type="search"` combobox (`aria-expanded`, `aria-controls` the listbox, `aria-autocomplete="list"`, `aria-activedescendant` the keyboard's suggestion); the native clear stays, the field look is reset |
+| "+ Filter" | `.saga-faceted-search__end` > `.saga-btn.saga-btn--dashed.saga-btn--sm.saga-faceted-search__add-filter` |
+| Panels | the suggestions a `.saga-select__menu.saga-faceted-search__suggestions`; `.saga-popover` plus `__filter-menu` or `__text-popover`; all one layer above `--z-dropdown` |
+| Rows | suggestions are `.saga-select__option` (the keyboard's row `data-active`, DS-136); the menu's are `.saga-popover__item` |
+| Suggestion parts | `.saga-chip.saga-chip--square.saga-faceted-search__tag` (the facet, `--special` green), `.saga-faceted-search__suggestion-hint` (trailing, muted) |
+
+```html
+<div class="saga-faceted-search">
+  <span class="saga-faceted-search__icon" aria-hidden="true"><iconify-icon icon="material-symbols:search-rounded"></iconify-icon></span>
+  <span class="saga-chip saga-faceted-search__chip saga-faceted-search__chip--pinned">
+    <span class="saga-select saga-select--inline saga-select--bare"><button class="saga-select__trigger" type="button">Show: Current</button></span>
+  </span>
+  <span class="saga-chip saga-faceted-search__chip saga-faceted-search__chip--removable">
+    <span class="saga-select saga-select--inline saga-select--bare"><button class="saga-select__trigger" type="button">Tutor: Ana R</button></span>
+    <button class="saga-faceted-search__chip-remove" type="button" aria-label="Remove Tutor filter">✕</button>
+  </span>
+  <div class="saga-faceted-search__input-wrap">
+    <input class="saga-faceted-search__input" type="search" role="combobox" aria-label="Search sessions"
+           aria-expanded="false" aria-controls="fs-listbox" aria-autocomplete="list" autocomplete="off"
+           placeholder="Search sessions, or filter by tutor, student, period…">
+  </div>
+  <div class="saga-faceted-search__end">
+    <button class="saga-btn saga-btn--dashed saga-btn--sm saga-faceted-search__add-filter" type="button" aria-haspopup="menu">+ Filter</button>
+  </div>
+</div>
+```
 
 ## Validation and errors
 
