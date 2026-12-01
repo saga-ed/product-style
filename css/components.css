@@ -574,7 +574,7 @@ iconify-icon { display: inline-block; vertical-align: -0.125em; }
 	border-radius: var(--radius-xs); background: var(--chip-neutral-bg); color: var(--chip-neutral-text);
 }
 
-/* A cohort label (ui-svelte's <CohortLabel>, from saga-dash core-ui; DS-158): the period name, then
+/* A cohort label (ui-svelte's <CohortLabel>, from saga-dash core-ui; DS-157): the period name, then
    " — Group" when its period is split into cohorts. The period inherits the host's colour and weight;
    only the group is de-emphasised. No layout of its own: it flows inline like the bare string it replaces. */
 .saga-cohort-label { display: inline; }
