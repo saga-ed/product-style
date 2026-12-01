@@ -1222,7 +1222,7 @@ Alternatives: scope base.css's link hover to `a:not(.saga-btn):hover`
 each app (rejected: every app would have to repeat the fix).
 
 ### DS-158 — A cohort label is `.saga-cohort-label`; its group segment is secondary, italic and keeps trailing room
-Status: proposed (Current Sessions lane 2026-12-01; the port is ruled by nneri; DS/version numbering assumes product-style#23 lands first, pending) · See it: /guide/tables-data
+Status: proposed (Current Sessions lane 2026-12-01; the port is ruled by nneri; numbering set at merge time, see below) · See it: /guide/tables-data
 
 saga-dash core-ui's `<CohortLabel>` ("Period" or "Period — Group") moves to
 `@saga-ed/ui-svelte`, and a library component ships no CSS, so its scoped rules
@@ -1234,9 +1234,8 @@ colour-independent de-emphasis for hosts on tinted backgrounds that restore full
 text colour for contrast. The trailing padding stops a host that clips to the
 text box (overflow hidden for an ellipsis) from shaving the slanted last glyph;
 0.25em is the measured worst case for arbitrary group names.
-Numbering: product-style#23 claims DS-157 / 0.1.14 and is expected to merge
-first, so this entry takes DS-158 / 0.1.15. Do not merge before #23; if #23 does
-not merge first, renumber.
+Numbering is set at merge time: DS-157 / 0.1.14 if this merges before #23,
+otherwise DS-158 / 0.1.15.
 Alternatives: keep the styles scoped inside the component (rejected: a library
 component ships no CSS, and the label is shared by two apps); a hex fallback on
 the colour (rejected: tokens.css always supplies it).
