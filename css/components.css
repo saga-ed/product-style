@@ -276,6 +276,14 @@ iconify-icon { display: inline-block; vertical-align: -0.125em; }
 	content: ""; display: inline-block; width: 0.4em; height: 0.4em; margin-right: 0.45em;
 	border-radius: var(--radius-full); background: var(--color-primary); vertical-align: middle;
 }
+/* DS-159: an option's colour swatch, its colour set by the host through --_c (as a chart swatch's is). */
+.saga-select__swatch {
+	display: inline-block; flex-shrink: 0; width: 0.65em; height: 0.65em; vertical-align: middle;
+	border-radius: var(--radius-full); background: var(--_c, transparent); box-shadow: 0 0 0 1px var(--color-border);
+}
+.saga-select__option[data-marked]:has(.saga-select__swatch) [data-option-label]::before { display: none; }
+.saga-select__option[data-marked] .saga-select__swatch { box-shadow: 0 0 0 1px var(--color-primary); }
+.saga-select__option[aria-disabled="true"] .saga-select__swatch { background: var(--color-text-disabled); }
 .saga-select__trigger[data-attention] { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); }
 .saga-select__footer { border-top: 1px solid var(--color-border); margin-top: var(--space-xs); padding: var(--space-xs) var(--space-sm) 0; }
 .saga-select__trigger.is-placeholder > span { color: var(--input-color-placeholder); font-style: italic; }

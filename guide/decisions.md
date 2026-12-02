@@ -1281,3 +1281,31 @@ gap); a bespoke suggestions panel on `.saga-popover` with an outline ring on
 the keyboard row (DS-136 rules the accent bar); `--color-surface-inverse` for
 the pinned text (a surface, not a text colour); keep z-index 1600 (above
 toasts for no reason).
+
+### DS-159 — An option can carry a colour swatch, `.saga-select__swatch`, before its label
+Status: proposed (saga-ed/coach#770, product-ui-components `FacetOption.swatch`) · See it: /guide/forms-inputs#select
+
+Coach's Explore search shows each skill's colour as a dot beside the skill in its
+Skill list and its suggestions (the skill's colour on the module cards; Coach's PM
+asked for it, coach#775). Moving that search onto `@saga-ed/ui-svelte`'s
+`FacetedSearch` needs the shared rows to draw it, so `SelectorItem` and
+`FacetOption` take an optional `swatch` (any CSS colour) and the row draws a
+`.saga-select__swatch` before the label, in the Select list and in the
+faceted-search suggestions. The host sets the colour through `--_c`, the hook the
+chart swatches and bars already use, so the class owns `background`.
+Decorative only: `aria-hidden`; the label stays the accessible name and the
+search text.
+Sized in em (0.65em, about Coach's 10px dot at the row's text size) so it scales
+with the row's text, like the marked-row dot; a `--color-border` hairline keeps a
+light hue (yellow, lime) visible on white. One dot per row: a marked row
+(`data-marked`) with a swatch keeps the selected tint and rings its swatch in
+`--color-primary` instead of adding the marked dot. A disabled row's swatch takes
+`--color-text-disabled`, like its label. In forced-colours modes the dot vanishes
+with the other backgrounds, which is fine: it is decorative and the label carries
+the meaning.
+Alternatives: an icon slot on the row (heavier than a dot, and Coach needs only a
+colour); a fixed 10px dot from tokens (`calc(var(--space-sm) + var(--space-2xs))`,
+as `.saga-legend__swatch` does), which wouldn't scale with the row's text; an
+inline `background` per row (a second colour hook beside `--_c`, and a disabled
+row couldn't override it); keep the dot in Coach's own search bar (Coach then
+can't use the shared one).

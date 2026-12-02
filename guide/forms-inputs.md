@@ -137,6 +137,11 @@ the list needs search, groups, multi-select or rich rows:
   row the page marks, such as a school holding a search match (`data-marked`),
   takes the selected tint and a small primary dot before its label. A trigger
   that needs a look (`data-attention`) gets a primary border and ring (DS-134).
+  A row whose value has a colour of its own (a skill's colour, say) can put a
+  `.saga-select__swatch` dot before its label, its colour set with `--_c` as
+  on a chart swatch; it is decorative (`aria-hidden`), and the label stays the
+  row's name. A marked row rings its swatch in primary instead of adding the
+  marked dot; a disabled row's swatch is `--color-text-disabled` (DS-159).
 - **Footer** slot (`.saga-select__footer`) for an add action, separated by a
   hairline: the blue add-disc and "Add New Program".
 - Group headers inside the list are navy, `--text-xs` bold, uppercase, with a
