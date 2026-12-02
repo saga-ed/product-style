@@ -487,6 +487,16 @@
 &lt;ul class=&quot;saga-select__menu saga-faceted-search__suggestions&quot; id=&quot;fs-listbox&quot; role=&quot;listbox&quot;&gt;
 	&lt;li role=&quot;none&quot;&gt;&lt;button class=&quot;saga-select__option&quot; id=&quot;fs-opt-0&quot; role=&quot;option&quot; aria-selected=&quot;true&quot; data-active&gt;&lt;span class=&quot;saga-chip saga-chip--square saga-faceted-search__tag&quot;&gt;Tutor&lt;/span&gt;…&lt;/button&gt;&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
+	<h3>Options with a colour swatch (DS-159)</h3>
+	<p>A row whose value has its own colour (here, Coach's skill areas) puts a <code>.saga-select__swatch</code> before its label, its colour set with <code>--_c</code>. Decorative: <code>aria-hidden</code>, the label stays the name.</p>
+	<div class="demo-row demo-row--stack">
+		<ul class="saga-select__menu saga-faceted-search__suggestions" role="listbox" aria-label="Suggestions with swatches" style="position: static; display: inline-block;">
+			<li role="none"><button class="saga-select__option" type="button" role="option" aria-selected="false" data-active tabindex="-1"><span class="saga-chip saga-chip--square saga-faceted-search__tag">Skill</span><span class="saga-select__swatch" aria-hidden="true" style="--_c: var(--saga-teal)"></span><span>Cognitive Lift</span></button></li>
+			<li role="none"><button class="saga-select__option" type="button" role="option" aria-selected="false" tabindex="-1"><span class="saga-chip saga-chip--square saga-faceted-search__tag">Skill</span><span class="saga-select__swatch" aria-hidden="true" style="--_c: var(--saga-yellow)"></span><span>Strategic Use of Questioning</span></button></li>
+			<li role="none"><button class="saga-select__option" type="button" role="option" aria-selected="false" tabindex="-1"><span class="saga-chip saga-chip--square saga-faceted-search__tag">Status</span><span>Completed</span></button></li>
+		</ul>
+	</div>
+<pre class="demo-snippet"><code>&lt;button class=&quot;saga-select__option&quot; role=&quot;option&quot;&gt;…&lt;span class=&quot;saga-select__swatch&quot; aria-hidden=&quot;true&quot; style=&quot;--_c: var(--saga-teal)&quot;&gt;&lt;/span&gt;&lt;span&gt;Cognitive Lift&lt;/span&gt;&lt;/button&gt;</code></pre>
 </section>
 </main>
 </body>
